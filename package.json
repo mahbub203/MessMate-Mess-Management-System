@@ -1,0 +1,17 @@
+{
+  "name": "messmate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MessMate - Full-Stack MERN Mess Management System with Digital Payments, Validation, PDF Reports & AI Assistant",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "install:all": "npm install --prefix messmate-server && npm install --prefix messmate-client",
+    "dev": "concurrently -n server,client -c green,blue \"npm run dev --prefix messmate-server\" \"npm run dev --prefix messmate-client\"",
+    "build": "npm run build --prefix messmate-client",
+    "start": "npm start --prefix messmate-server",
+    "seed": "npm run seed --prefix messmate-server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
