@@ -1,7 +1,7 @@
 // Layout/Sidebar.jsx - mess name, mess switcher and the main menu
 
 import {
-  FiBell, FiCalendar, FiCheckSquare, FiCoffee, FiCpu, FiCreditCard, FiGrid, FiLogOut, FiSettings, FiShoppingBag, FiUser, FiUsers,
+  FiBell, FiCalendar, FiCheckSquare, FiCoffee, FiCpu, FiCreditCard, FiDatabase, FiGrid, FiLogOut, FiSettings, FiShoppingBag, FiUser, FiUsers,
 } from "react-icons/fi";
 import { NavLink, useNavigate } from "react-router-dom";
 import { getMyMesses } from "../api/messApi";
@@ -18,6 +18,7 @@ const MENU = [
   { to: "deposits", label: "Deposits & Pay", Icon: FiCreditCard },
   { to: "polls", label: "Weekend Poll", Icon: FiCheckSquare },
   { to: "ai-assistant", label: "AI Assistant", Icon: FiCpu },
+  { to: "db-explorer", label: "Database", Icon: FiDatabase, managerOnly: true },
   { to: "notifications", label: "Notifications", Icon: FiBell },
   { to: "settings", label: "Mess Settings", Icon: FiSettings },
   { to: "profile", label: "Profile", Icon: FiUser },
@@ -68,7 +69,7 @@ const Sidebar = ({ collapsed, mobileOpen, onClose }) => {
 
         {/* ---------- Menu ---------- */}
         <nav className="p-2" aria-label="Main menu">
-          {MENU.map(({ to, label, Icon }) => (
+          {MENU.filter((item) => !item.managerOnly || isManager).map(({ to, label, Icon }) => (
             <NavLink
               key={to}
               to={to}

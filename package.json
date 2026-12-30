@@ -9,7 +9,8 @@
     "dev": "concurrently -n server,client -c green,blue \"npm run dev --prefix messmate-server\" \"npm run dev --prefix messmate-client\"",
     "build": "npm run build --prefix messmate-client",
     "start": "npm start --prefix messmate-server",
-    "seed": "npm run seed --prefix messmate-server"
+    "seed": "npm run seed --prefix messmate-server",
+    "db:inspect": "node scripts/db-inspect.js"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

@@ -19,6 +19,7 @@ import Schedule from "../pages/Schedule/Schedule";
 import Deposits from "../pages/Deposits/Deposits";
 import Polls from "../pages/Polls/Polls";
 import AiAssistant from "../pages/AiAssistant/AiAssistant";
+import DbExplorer from "../pages/DbExplorer/DbExplorer";
 import Notifications from "../pages/Notifications/Notifications";
 import Settings from "../pages/Settings/Settings";
 import Profile from "../pages/Profile/Profile";
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
       { path: "deposits", element: <Deposits /> },
       { path: "polls", element: <Polls /> },
       { path: "ai-assistant", element: <AiAssistant /> },
+      { path: "db-explorer", element: <DbExplorer /> },
       { path: "notifications", element: <Notifications /> },
       { path: "settings", element: <Settings /> },
       { path: "profile", element: <Profile /> },

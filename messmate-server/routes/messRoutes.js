@@ -36,5 +36,6 @@ router.use("/:messId/payments", require("./paymentRoutes"));
 router.use("/:messId/adjustments", require("./adjustmentRoutes"));
 router.use("/:messId/polls", require("./pollRoutes"));
 router.use("/:messId/ai", require("./aiRoutes"));
+router.use("/:messId/db", require("./dbRoutes"));
 
 module.exports = router;
