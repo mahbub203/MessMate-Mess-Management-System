@@ -1,5 +1,11 @@
-// scripts/setup.js
-// One-command project bootstrap after git clone: installs all dependencies and creates .env files if missing.
+/* ============================================================================
+ * FILE: scripts/setup.js
+ * WHAT THIS FILE DOES: One-command installer (`npm run setup`) after cloning from GitHub.
+ *   Installs backend + frontend packages and automatically creates `.env` files if missing.
+ * CONNECTED TO: package.json, backend-server/.env.example, frontend-website/.env.example
+ * WHAT YOU CAN SAFELY CHANGE HERE:
+ *   - Setup log messages or default secret prefix.
+ * ============================================================================ */
 
 const { execSync } = require("child_process");
 const crypto = require("crypto");
@@ -20,14 +26,15 @@ function ensureEnv(folder, transform = (s) => s) {
   }
 }
 
-console.log("1/2 Installing root, server, and client dependencies...");
+console.log("1/2 Installing root, backend-server, and frontend-website dependencies...");
 execSync("npm install && npm run install:all", { cwd: root, stdio: "inherit" });
 
 console.log("\n2/2 Ensuring .env files exist...");
 const randomSecret = `messmate_${crypto.randomBytes(24).toString("hex")}`;
-ensureEnv("messmate-server", (txt) => txt.replace("change_this_to_a_long_random_text", randomSecret));
-ensureEnv("messmate-client");
+ensureEnv("backend-server", (txt) => txt.replace("change_this_to_a_long_random_text", randomSecret));
+ensureEnv("frontend-website");
 
 console.log("\nSetup complete! Next commands:");
-console.log("  npm run seed   # (optional) populate demo mess data in MongoDB");
-console.log("  npm run dev    # start backend API and React frontend");
+console.log("  npm run seed       # (optional) populate demo mess data in MongoDB");
+console.log("  npm run dev        # start backend API and frontend website");
+console.log("  npm run db:inspect # print all 12 MongoDB collections in terminal");

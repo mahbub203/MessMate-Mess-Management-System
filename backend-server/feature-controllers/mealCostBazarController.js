@@ -1,0 +1,84 @@
+/* ============================================================================
+ * FILE: backend-server/feature-controllers/mealCostBazarController.js
+ * WHAT THIS FILE DOES: Full CRUD for Meal Cost (Bazar): filter by month/date/purchaser, add new bazar cost (notifies all members), edit, and delete.
+ * CONNECTED TO: 07-meal-cost-bazar/
+ * WHAT YOU CAN SAFELY CHANGE HERE:
+ *   - Notification message text when a new bazar cost is added.
+ * ============================================================================ */
+
+// controllers/bazarController.js
+// Meal costs. Everyone can see them, only the manager can change them.
+
+const { isValidObjectId } = require("mongoose");
+const { Bazar } = require("../database-models");
+const httpError = require("../validation-and-helpers/httpErrorHelper");
+const { text, checkMonth, checkDate, checkAmount } = require("../validation-and-helpers/inputValidationRules");
+const { checkRecordUser } = require("../business-services/memberMembershipHelper");
+const { inMonth } = require("../business-services/monthlyMealCalculation");
+const { notifyAllMembers } = require("../business-services/notificationSender");
+
+// Reads and checks the Add / Edit Cost form
+function readForm(body) {
+  return {
+    purchaser: text(body.purchaser),
+    date: checkDate(body.date),
+    amount: checkAmount(body.amount),
+    description: text(body.description),
+    note: text(body.note),
+  };
+}
+
+// ---------- List with filters ----------
+
+async function getBazar(req, res) {
+  const { month, date, purchaser } = req.query;
+  // An exact date is used instead of the month
+  const filter = { mess: req.mess._id, date: date ? checkDate(date) : inMonth(checkMonth(month)) };
+  if (purchaser) {
+    if (!isValidObjectId(purchaser)) throw httpError(400, "Select a valid purchaser.");
+    filter.purchaser = purchaser;
+  }
+  const list = await Bazar.find(filter).sort("-date -_id").populate("purchaser", "name");
+  res.json(
+    list.map((item) => ({
+      id: item._id,
+      purchaserId: item.purchaser?._id,
+      purchaserName: item.purchaser?.name || "Unknown",
+      date: item.date,
+      description: item.description,
+      amount: item.amount,
+      note: item.note,
+    }))
+  );
+}
+
+// ---------- Add, edit, delete (manager) ----------
+
+async function addBazar(req, res) {
+  const form = readForm(req.body);
+  await checkRecordUser(req.mess._id, form.purchaser);
+  await Bazar.create({ ...form, mess: req.mess._id, createdBy: req.user._id });
+  await notifyAllMembers(req.mess._id, {
+    type: "Meal Cost",
+    title: "New meal cost",
+    message: `Meal cost of ৳${form.amount.toLocaleString("en-BD")} was added for ${form.date}.`,
+  });
+  res.status(201).json({ message: "Meal cost added." });
+}
+
+async function updateBazar(req, res) {
+  const item = await Bazar.findOne({ _id: req.params.id, mess: req.mess._id });
+  if (!item) throw httpError(404, "Meal cost not found.");
+  const form = readForm(req.body);
+  await checkRecordUser(req.mess._id, form.purchaser, item.purchaser);
+  await item.set(form).save();
+  res.json({ message: "Meal cost updated." });
+}
+
+async function deleteBazar(req, res) {
+  const item = await Bazar.findOneAndDelete({ _id: req.params.id, mess: req.mess._id });
+  if (!item) throw httpError(404, "Meal cost not found.");
+  res.json({ message: "Meal cost deleted." });
+}
+
+module.exports = { getBazar, addBazar, updateBazar, deleteBazar };

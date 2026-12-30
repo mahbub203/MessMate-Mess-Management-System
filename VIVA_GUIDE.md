@@ -1,75 +1,70 @@
 # MessMate — Project Architecture & Viva Presentation Guide
 
-Use this quick reference to show **where every feature and code file lives** during your practicum defense.
+Use this guide alongside **`00_START_HERE_HOW_TO_EDIT.md`** to present every requirement to Sir cleanly.
 
 ---
 
-## 1. High-Level Folder Structure (Clean MVC + React)
+## 1. Plain-English Folder Structure
 
 ```text
 MessMate-Mess-Management-System/
-├── package.json                # Root scripts: setup, dev, seed, build, start, db:inspect
-├── scripts/
-│   ├── setup.js                # 1-command project installer & .env generator
-│   └── db-inspect.js           # Terminal MongoDB collection & document counter
-├── messmate-server/            # Backend (Node.js + Express 5 + MongoDB/Mongoose)
-│   ├── index.js                # App entry point, CORS, API routes, production SPA serving
-│   ├── config/db.js            # MongoDB connection & unique index initialization
-│   ├── models/                 # 12 Mongoose Schemas (Database tables/collections)
-│   ├── routes/                 # REST API endpoints (/api/auth, /api/messes/...)
-│   ├── controllers/            # Business logic (CRUD, Payments, AI, DB Explorer)
-│   ├── middleware/             # JWT Auth, Manager RBAC guard, central Error Handler
-│   ├── services/               # Month meal-rate math (monthCalc.js), notifications, polls
-│   ├── utils/validate.js       # Server-side input validation (BD phone, TrxID, Card, Amount)
-│   └── seed/seed.js            # Demo database seeder
-└── messmate-client/            # Frontend (React 18 + Vite + Tailwind + daisyUI)
-    └── src/
-        ├── Routes/Routes.jsx   # All frontend routes
-        ├── Layout/Sidebar.jsx  # Sidebar navigation menu
-        ├── api/                # Axios API clients (one file per module)
-        ├── pages/              # Feature pages (Dashboard, Deposits, Bazar, AI, DB Explorer...)
-        ├── components/         # Reusable UI (Modal, FormField, Badge, StatCard...)
-        └── utils/
-            ├── validate.js     # Client-side real-time form validation
-            └── pdfReports.js   # Downloadable .pdf (jsPDF) & Print A4 generators
+├── 00_START_HERE_HOW_TO_EDIT.md        # Beginner map: "Want to change X -> Open File Y"
+├── VIVA_GUIDE.md                       # This defense & demo guide
+├── package.json                        # Root scripts: setup, dev, seed, build, start, db:inspect
+├── scripts/                            # setup.js (installer) & db-inspect.js (terminal DB viewer)
+├── frontend-website/                   # EVERYTHING VISIBLE ON SCREEN (React + Vite + Tailwind)
+│   ├── index.html                      # Browser tab title & icon
+│   ├── tailwind.config.js              # Brand colors & fonts
+│   └── src/
+│       ├── pages/                      # 16 numbered folders — ONE folder per website page!
+│       │   ├── 01-home-landing/
+│       │   ├── 02-login-and-register/
+│       │   ├── 03-my-messes/
+│       │   ├── 04-dashboard/
+│       │   ├── 05-members/
+│       │   ├── 06-meal-management/
+│       │   ├── 07-meal-cost-bazar/
+│       │   ├── 08-bazar-schedule/
+│       │   ├── 09-deposits-and-payments/
+│       │   ├── 10-weekend-polls/
+│       │   ├── 11-ai-assistant/
+│       │   ├── 12-database-explorer/
+│       │   ├── 13-notifications/
+│       │   ├── 14-mess-settings/
+│       │   ├── 15-user-profile/
+│       │   └── 16-not-found/
+│       ├── layout/                     # SidebarMenu.jsx, TopHeaderBar.jsx, MessAppLayout.jsx
+│       ├── routes/                     # AppRoutes.jsx, RequireLogin.jsx, GuestsOnly.jsx
+│       ├── shared-components/          # Reusable UI (FormInputField, PopupModalBox, StatusBadge...)
+│       ├── api-connections/            # Axios files that call backend-server/
+│       ├── context-and-hooks/          # Logged-in user & active mess state
+│       └── helpers/                    # pdfReportGenerator.js, formValidationRules.js, moneyAndDateFormat.js
+└── backend-server/                     # SERVER BRAIN & MONGODB DATABASE (Node + Express + Mongoose)
+    ├── server.js                       # Express startup & route mount
+    ├── database-connection/            # connectMongoDB.js
+    ├── database-models/                # 12 MongoDB Schemas (*Model.js)
+    ├── api-routes/                     # REST endpoints (/api/...)
+    ├── feature-controllers/            # CRUD, Payments, AI Assistant, DB Explorer logic
+    ├── security-middleware/            # JWT auth & Manager-only guards
+    ├── business-services/              # monthlyMealCalculation.js (Meal Rate formula)
+    ├── validation-and-helpers/         # inputValidationRules.js (BD phone, card, TrxID, amount, password)
+    └── demo-data-seeder/               # seedDemoDatabase.js (`npm run seed`)
 ```
 
 ---
 
-## 2. How to Show the Database Properly to Sir
+## 2. How to Show MongoDB Live to Sir
 
-> **Note:** MongoDB (`localhost:27017`) is a database server, NOT a webpage — opening `https://localhost:27017` in Chrome will not show a page. Use any of these **3 proper ways** instead:
-
-1. **Inside MessMate (Fastest & Live):**
-   - Sign in as Manager (`rahim@example.com` / `123456`) → click **`Database`** in the left sidebar (`/db-explorer`).
-   - Shows live connection status (`localhost:27017/messmate_v6`, MongoDB version), all **12 collections**, document counts, Mongoose schema fields, **Table view**, and raw **JSON BSON documents** (real `_id` and `ObjectId` relations).
-2. **In Terminal (CLI):**
-   - Run `npm run db:inspect` to print a live table of all 12 MongoDB collections and exact document counts.
-3. **In MongoDB Compass / VS Code Extension (External GUI):**
-   - Paste this Connection String: `mongodb://localhost:27017/messmate_v6`
-   - Or paste a **MongoDB Atlas** cloud URI into `messmate-server/.env` (`MONGO_URI=mongodb+srv://...`) and run `npm run seed`.
+1. **In-App Live Database Explorer:** Sign in as Manager (`rahim@example.com` / `123456`) → click **`Database`** in the left sidebar (`/db-explorer`). Shows all 12 MongoDB collections, counts, schemas, Table view, and raw JSON documents live.
+2. **Terminal CLI:** Run `npm run db:inspect` to display all 12 MongoDB collections and exact document counts.
+3. **External GUI (MongoDB Compass / Atlas):** Connect to `mongodb://localhost:27017/messmate_v6`, or paste a cloud Atlas URI into `backend-server/.env` (`MONGO_URI=...`) and run `npm run seed`.
 
 ---
 
-## 3. Rubric-to-Code Quick Lookup (Show Sir Any File in 2 Seconds)
+## 3. 5-Minute Live Demo Flow for Sir
 
-| Feature Sir Asks For | Backend File(s) | Frontend File(s) |
-|---|---|---|
-| **Database Connection** | `messmate-server/config/db.js`, `messmate-server/.env` | `messmate-client/src/pages/DbExplorer/DbExplorer.jsx` |
-| **12 Database Schemas** | `messmate-server/models/*.js` (`User`, `Mess`, `Membership`, `Meal`, `Bazar`, `Deposit`, `Payment`, `Adjustment`, `Schedule`, `Poll`, `JoinRequest`, `Notification`) | `messmate-client/src/pages/DbExplorer/DbExplorer.jsx` |
-| **CRUD Operations** | `messmate-server/controllers/bazarController.js`, `depositController.js`, `paymentController.js`, `mealController.js`, `pollController.js` | `messmate-client/src/pages/Bazar/Bazar.jsx`, `Deposits/Deposits.jsx`, `Meals/Meals.jsx`, `Polls/Polls.jsx` |
-| **Transaction & Payment Gateway** | `messmate-server/models/Payment.js`, `messmate-server/controllers/paymentController.js`, `messmate-server/routes/paymentRoutes.js` | `messmate-client/src/pages/Deposits/payments/PaymentCheckoutModal.jsx`, `ManualPaymentModal.jsx`, `PaymentTable.jsx` |
-| **Validation (Client + Server)** | `messmate-server/utils/validate.js` (BD phone `013–019`, 16-digit card/expiry/CVV, unique `TrxID`, amount bounds, password rules) | `messmate-client/src/utils/validate.js`, `messmate-client/src/components/FormField.jsx` |
-| **PDF Download & Print** | Uses live API data from `/summary`, `/bazar`, `/deposits`, `/payments`, `/members/:id/history` | `messmate-client/src/utils/pdfReports.js` (4 PDFs: Monthly Statement, Payment Receipt, Bazar Ledger, Member Bill) |
-| **AI Integration** | `messmate-server/controllers/aiController.js` (`@google/genai` `gemini-3.8-flash` + built-in live-data analytics fallback), `messmate-server/routes/aiRoutes.js` | `messmate-client/src/pages/AiAssistant/AiAssistant.jsx` & AI Bazar Parser in `messmate-client/src/pages/Bazar/BazarModal.jsx` |
-| **Meal Rate Calculation** | `messmate-server/services/monthCalc.js` (`Meal Rate = Total Bazar / Total Units`) | `messmate-client/src/pages/Dashboard/Dashboard.jsx` |
-
----
-
-## 4. 5-Minute Live Demo Flow for Sir
-
-1. **Login & Dashboard:** Sign in as `rahim@example.com` / `123456` → show live Mess Summary & click **Monthly PDF** / **Print Report**.
-2. **Payment Transaction + Validation:** Open **Deposits & Pay** → click **Pay Online** → first enter an invalid wallet number (`12345`) to prove real-time validation → then enter `01712345678`, OTP `123456` → download the verified **Receipt PDF** → also approve/edit/delete a manual `TrxID` payment to show full CRUD.
+1. **Dashboard + Monthly PDF:** Sign in (`rahim@example.com` / `123456`) → click **Monthly PDF** or **Print Report**.
+2. **Payment Gateway + Validation + Receipt PDF:** Open **Deposits & Pay** → click **Pay Online** → first test invalid phone (`12345`) to prove validation → pay with `01712345678` + OTP `123456` → download **Receipt PDF** → also approve/edit/delete a manual `TrxID` payment.
 3. **AI Smart Bazar Parser + Bazar PDF:** Open **Meal Cost** → click **+ Add Cost** → type `"2kg chicken 440, 5kg rice 380, onion 120"` → click **AI Auto-Fill** → save → export **Bazar PDF**.
-4. **AI Mess Assistant:** Open **AI Assistant** → show month-end forecast & category bars → type `"Kar koto due ache?"` in chat → show live MongoDB answer.
-5. **Live Database Proof:** Open **Database** (`/db-explorer`) in the sidebar → click `payments`, `deposits`, and `bazars` in Table & JSON views to prove every action just performed was persisted directly into MongoDB!
+4. **AI Mess Assistant:** Open **AI Assistant** → show month-end forecast & category bars → ask `"Kar koto due ache?"`.
+5. **Live Database Proof:** Open **Database** (`/db-explorer`) → click `payments`, `deposits`, `bazars` in Table & JSON views to prove every action saved directly to MongoDB!

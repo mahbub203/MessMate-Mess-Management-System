@@ -69,26 +69,29 @@ The demo accounts were made by the seed script, so they still sign in with `1234
 
 Invitation code of Green View Mess: `GREEN888`
 
-## Folders
+## Folders (Beginner-Friendly Page-by-Page Structure)
+
+Every folder includes a plain-English `README.md`, and every code file has a top header comment explaining what it does and what you can safely edit. See **`00_START_HERE_HOW_TO_EDIT.md`** for a quick jump map.
 
 ```
-messmate-server/
-  index.js        starts the server
-  config/         MongoDB connection
-  models/         Mongoose models
-  routes/         addresses of the API, one file per resource
-  middleware/     requireAuth, requireMessMember, requireManager, error handler
-  controllers/    what each address does
-  services/       monthCalc.js (meal rate, cost, balance), polls, notifications
-  seed/           demo data
-messmate-client/src/
-  Routes/         all pages and the login check
-  Layout/         public layout, and the mess layout with sidebar and top bar
-  providers/      logged-in user and open mess (React Context)
-  hooks/          useAuth, useMess, useFetch, useForm
-  api/            one function per API address
-  components/     small parts used on many pages
-  pages/          one folder per page
+backend-server/
+  server.js                 starts the Express API server
+  database-connection/      connectMongoDB.js (MongoDB connection)
+  database-models/          12 Mongoose models (UserModel, PaymentModel, MealModel, BazarModel...)
+  api-routes/               REST API URLs, one file per feature
+  feature-controllers/      CRUD, Payment Gateway, AI Assistant & Database Explorer logic
+  security-middleware/      JWT login check, manager guard & error handler
+  business-services/        monthlyMealCalculation.js (meal rate, cost, balance), polls, notifications
+  validation-and-helpers/   inputValidationRules.js (BD phone, card, TrxID, amount, password)
+  demo-data-seeder/         seedDemoDatabase.js (demo data)
+frontend-website/src/
+  pages/                    16 numbered page folders (01-home-landing ... 16-not-found)
+  layout/                   SidebarMenu, TopHeaderBar, MessAppLayout, PublicLayout
+  routes/                   AppRoutes, RequireLogin, GuestsOnly
+  shared-components/        reusable UI building blocks (FormInputField, PopupModalBox, StatusBadge...)
+  api-connections/          Axios clients calling backend-server
+  context-and-hooks/        AuthContext, MessContext, useFetch, useForm
+  helpers/                  pdfReportGenerator.js, formValidationRules.js, moneyAndDateFormat.js
 ```
 
 ## Membership rule

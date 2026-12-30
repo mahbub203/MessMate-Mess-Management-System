@@ -1,12 +1,18 @@
-// scripts/db-inspect.js
-// Quick terminal viewer for MongoDB collections & document counts: run `npm run db:inspect`
+/* ============================================================================
+ * FILE: scripts/db-inspect.js
+ * WHAT THIS FILE DOES: Terminal Database Inspector (`npm run db:inspect`). Connects to
+ *   MongoDB and prints a live table of all 12 collections and exact document counts.
+ * CONNECTED TO: backend-server/.env (MONGO_URI) and backend-server/database-models/
+ * WHAT YOU CAN SAFELY CHANGE HERE:
+ *   - Output formatting or add sample document printing if desired.
+ * ============================================================================ */
 
 const path = require("path");
-require(path.resolve(__dirname, "../messmate-server/node_modules/dotenv")).config({
-  path: path.resolve(__dirname, "../messmate-server/.env"),
+require(path.resolve(__dirname, "../backend-server/node_modules/dotenv")).config({
+  path: path.resolve(__dirname, "../backend-server/.env"),
 });
-const mongoose = require(path.resolve(__dirname, "../messmate-server/node_modules/mongoose"));
-const models = require("../messmate-server/models");
+const mongoose = require(path.resolve(__dirname, "../backend-server/node_modules/mongoose"));
+const models = require("../backend-server/database-models");
 
 async function main() {
   await mongoose.connect(process.env.MONGO_URI);
