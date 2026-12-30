@@ -20,9 +20,9 @@ import AdjustmentModal from "./AdjustmentModal";
 import { AdjustmentList, AllBalances, Statement } from "./BalanceCards";
 import DepositModal from "./DepositModal";
 import DepositTable from "./DepositTable";
-import ManualPaymentModal from "./ManualPaymentModal";
-import PaymentCheckoutModal from "./PaymentCheckoutModal";
-import PaymentTable from "./PaymentTable";
+import ManualPaymentModal from "./payments/ManualPaymentModal";
+import PaymentCheckoutModal from "./payments/PaymentCheckoutModal";
+import PaymentTable from "./payments/PaymentTable";
 
 const Deposits = () => {
   const { user } = useAuth();

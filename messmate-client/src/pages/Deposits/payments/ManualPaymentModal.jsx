@@ -2,13 +2,13 @@
 // Submit or edit a manual TrxID payment claim (bKash / Nagad / Rocket / Bank / Cash) for manager verification.
 
 import { useState } from "react";
-import { submitManualPayment, updateManualPayment } from "../../api/paymentApi";
-import FormField from "../../components/FormField";
-import Modal, { ModalActions } from "../../components/Modal";
-import useMess from "../../hooks/useMess";
-import { showError, showSuccess } from "../../utils/alerts";
-import { today } from "../../utils/format";
-import { amountProblem, phoneProblem, trxIdProblem } from "../../utils/validate";
+import { submitManualPayment, updateManualPayment } from "../../../api/paymentApi";
+import FormField from "../../../components/FormField";
+import Modal, { ModalActions } from "../../../components/Modal";
+import useMess from "../../../hooks/useMess";
+import { showError, showSuccess } from "../../../utils/alerts";
+import { today } from "../../../utils/format";
+import { amountProblem, phoneProblem, trxIdProblem } from "../../../utils/validate";
 
 const METHODS = ["bKash", "Nagad", "Rocket", "Bank", "Cash"];
 const WALLET_METHODS = ["bKash", "Nagad", "Rocket"];

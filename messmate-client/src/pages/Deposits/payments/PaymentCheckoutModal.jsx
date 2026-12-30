@@ -3,14 +3,14 @@
 
 import { useState } from "react";
 import { FiCheckCircle, FiDownload, FiLock, FiPrinter } from "react-icons/fi";
-import { checkoutPayment } from "../../api/paymentApi";
-import FormField from "../../components/FormField";
-import Modal from "../../components/Modal";
-import useMess from "../../hooks/useMess";
-import { showError, showSuccess } from "../../utils/alerts";
-import { formatMoney, today } from "../../utils/format";
-import { exportPaymentReceiptPdf } from "../../utils/pdfReports";
-import { amountProblem, cardProblems, phoneProblem } from "../../utils/validate";
+import { checkoutPayment } from "../../../api/paymentApi";
+import FormField from "../../../components/FormField";
+import Modal from "../../../components/Modal";
+import useMess from "../../../hooks/useMess";
+import { showError, showSuccess } from "../../../utils/alerts";
+import { formatMoney, today } from "../../../utils/format";
+import { exportPaymentReceiptPdf } from "../../../utils/pdfReports";
+import { amountProblem, cardProblems, phoneProblem } from "../../../utils/validate";
 
 const GATEWAYS = [
   { id: "bKash", label: "bKash", badge: "Mobile Wallet" },
